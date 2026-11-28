@@ -7,7 +7,7 @@ const auth = async (req: Request, res: Response, next: NextFunction) => {
     //console.log(req.headers.authorization);
     //1-> Check if the token exists
     const token = req.headers.authorization;
-    if(!token){
+    if (!token) {
         res.status(401).json({
             success: false,
             message: "Unauthorized access detected!!!"
@@ -21,20 +21,22 @@ const auth = async (req: Request, res: Response, next: NextFunction) => {
         `SELECT * FROM users WHERE email=$1;
         `, [decode.email]
     );
-    if(user.rowCount === 0){
+    if (user.rowCount === 0) {
         res.status(404).json({
             success: false,
             message: "User Not Found!!!"
         });
     }
 
-    if(!user.rows[0].is_active){
+    if (!user.rows[0].is_active) {
         res.status(403).json({
             success: false,
             message: "Forbidden!!!"
         });
     }
 
+    req.user = decode;
+    //console.log(req);
 
     next();
 }
