@@ -4,6 +4,15 @@ import { authService } from "./auth.service";
 const loginUser = async (req: Request, res: Response) => {
     try {
         const result = await authService.loginUserIntoDB(req.body);
+        const { refreshToken } = result;
+        res.cookie("refreshToken", refreshToken, {
+            secure: false,  // in production mode
+            httpOnly: true, // prevent XSS attack 
+            sameSite: "lax",
+            //maxAge:
+            path: "/",
+            domain: "localhost", //.example.com 
+        });
 
         res.status(200).json({
             success: true,

@@ -35,9 +35,14 @@ const loginUserIntoDB = async (payLoad: { email: string; password: string }) => 
     const accessToken = jwt.sign(
         JwtPayload,
         config.jwt_secret,
-        { expiresIn: "1d" }
+        { expiresIn: "1h" }
     );
-    return {accessToken, user: user.rows[0]};
+    const refreshToken = jwt.sign(
+        JwtPayload,
+        config.refresh_secret,
+        { expiresIn: "10d" }
+    );
+    return {accessToken, refreshToken, user: user.rows[0]};
 }
 
 export const authService = {
