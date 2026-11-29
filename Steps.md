@@ -52,3 +52,7 @@ console.log(`Example app listening on port ${port}`)
 # npm i @types/jsonwebtoken
 
 # Global Error Handler
+
+# npm i cors
+
+# npm i @types/cors
