@@ -50,3 +50,5 @@ console.log(`Example app listening on port ${port}`)
 # npm i jsonwebtoken
 
 # npm i @types/jsonwebtoken
+
+# Global Error Handler
