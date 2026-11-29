@@ -56,3 +56,7 @@ console.log(`Example app listening on port ${port}`)
 # npm i cors
 
 # npm i @types/cors
+
+# npm i cookie-parser
+
+# npm i @types/cookie-parser

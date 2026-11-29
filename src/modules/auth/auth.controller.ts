@@ -30,6 +30,29 @@ const loginUser = async (req: Request, res: Response) => {
     }
 }
 
+
+const generateToken = async (req: Request, res: Response) => {
+    try {
+        const result = await authService.generateAccessToken(req.cookies.refreshToken);
+        //console.log(req.cookies.refreshToken);
+
+        res.status(200).json({
+            success: true,
+            message: `Access Token Generated Successfully...`,
+            data: result
+        });
+
+    } catch (err: unknown) {
+        res.status(500).json({
+            success: false,
+            message: err instanceof Error
+                ? err.message
+                : "Internal Server Error"
+        });
+    }
+}
+
 export const authController = {
-    loginUser
+    loginUser,
+    generateToken
 }
