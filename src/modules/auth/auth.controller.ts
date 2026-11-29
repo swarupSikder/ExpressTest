@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { authService } from "./auth.service";
+import sendResponse from "../../utils/sendResponse";
 
 const loginUser = async (req: Request, res: Response) => {
     try {
@@ -36,11 +37,17 @@ const generateToken = async (req: Request, res: Response) => {
         const result = await authService.generateAccessToken(req.cookies.refreshToken);
         //console.log(req.cookies.refreshToken);
 
-        res.status(200).json({
+        // res.status(200).json({
+        //     success: true,
+        //     message: `Access Token Generated Successfully...`,
+        //     data: result
+        // });
+        sendResponse(res, {
+            statusCode: 200,
             success: true,
             message: `Access Token Generated Successfully...`,
             data: result
-        });
+        })
 
     } catch (err: unknown) {
         res.status(500).json({
